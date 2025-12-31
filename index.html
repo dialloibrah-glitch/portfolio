@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibrahima Diallo - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(74, 86, 226, 0.3), transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(99, 102, 241, 0.2), transparent 50%);
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 5em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.5)); }
+            to { filter: drop-shadow(0 0 40px rgba(118, 75, 162, 0.8)); }
+        }
+
+        .hero .tagline {
+            font-size: 1.8em;
+            color: #a5b4fc;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero .contact {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 1em;
+            color: #94a3b8;
+            margin-top: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 3em;
+            font-weight: 800;
+            text-align: center;
+            margin: 80px 0 60px;
+            background: linear-gradient(135deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, transparent, #667eea, transparent);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            border: 4px solid #0a0e27;
+            z-index: 1;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.8);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.2); }
+        }
+
+        .timeline-date {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .timeline-title {
+            font-size: 1.5em;
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .timeline-company {
+            color: #a5b4fc;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.5);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            color: #a5b4fc;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 30px 80px rgba(99, 102, 241, 0.4);
+        }
+
+        .project-icon {
+            font-size: 4em;
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+
+        .project-title {
+            font-size: 1.6em;
+            color: #fff;
+            font-weight: 700;
+            padding: 0 30px 15px;
+        }
+
+        .project-desc {
+            color: #94a3b8;
+            line-height: 1.8;
+            padding: 0 30px 20px;
+            font-size: 0.95em;
+        }
+
+        .project-metrics {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .metric-label {
+            font-size: 0.8em;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: rgba(99, 102, 241, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .skill-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .skill-name {
+            font-size: 1.3em;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-item {
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            color: #a5b4fc;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 80px 20px;
+            margin-top: 80px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.7);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+            padding: 0 30px 30px;
+            flex-wrap: wrap;
+        }
+
+        .project-link {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .project-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.6);
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            max-width: 900px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 50px;
+            position: relative;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2em;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 2.5em;
+            color: #fff;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-section {
+            margin-bottom: 30px;
+        }
+
+        .modal-section h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .modal-section p, .modal-section ul {
+            color: #a5b4fc;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .modal-section ul {
+            margin-left: 20px;
+        }
+
+        .modal-section li {
+            margin-bottom: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .info-card {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .info-label {
+            font-size: 0.9em;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 968px) {
+            .hero h1 { font-size: 3em; }
+            .timeline::before { left: 30px; }
+            .timeline-item { flex-direction: column !important; margin-left: 40px; }
+            .timeline-content { width: 100%; }
+            .timeline-dot { left: 30px; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animated"></div>
+    
+    <div class="container">
+        <div class="hero">
+            <h1>IBRAHIMA DIALLO</h1>
+            <p class="tagline">E-commerce Strategist • Data Analyst • Digital Innovator</p>
+            <div class="contact">
+                <span>📍 Massy, France</span>
+                <span>✉️ Ibrahima.diallo11@outlook.fr</span>
+                <span>📱 +33 75 402 05 24</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">6+</div>
+                <div class="stat-label">Années d'expérience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Projets réalisés</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Technologies</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Satisfaction client</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">💼 PARCOURS</h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Mai 2025 - Oct 2025</div>
+                    <div class="timeline-title">Chef de Projet E-commerce</div>
+                    <div class="timeline-company">EMOVA GROUP</div>
+                    <div class="timeline-tags">
+                        <span class="tag">Shopify</span>
+                        <span class="tag">SEO/SEA</span>
+                        <span class="tag">Analytics</span>
+                        <span class="tag">Dashboard</span>
+                        <span class="tag">Trello</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Jan 2020 - Juil 2022</div>
+                    <div class="timeline-title">Data Analyst Crédit</div>
+                    <div class="timeline-company">Baobab Microcrédit</div>
+                    <div class="timeline-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Scoring</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">Excel</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Mar 2018 - Fév 2024</div>
+                    <div class="timeline-title">E-commerce Manager</div>
+                    <div class="timeline-company">Auto-Entrepreneur</div>
+                    <div class="timeline-tags">
+                        <span class="tag">WordPress</span>
+                        <span class="tag">Social Media</span>
+                        <span class="tag">Digital Strategy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">🚀 PROJETS PHARES</h2>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-icon">🏢</div>
+                <div class="project-title">Analyse Stratégique Multi-Secteurs</div>
+                <div class="project-desc">Diagnostic approfondi de 3 entreprises (MECA, Juratri, Cellectis) avec recommandations stratégiques actionnables</div>
+                <div class="project-links">
+                    <a href="#" class="project-link" onclick="openModal('meca'); return false;">MECA</a>
+                    <a href="#" class="project-link" onclick="openModal('juratri'); return false;">Juratri</a>
+                    <a href="#" class="project-link" onclick="openModal('cellectis'); return false;">Cellectis</a>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric">
+                        <div class="metric-value">3</div>
+                        <div class="metric-label">Cas</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">SWOT</div>
+                        <div class="metric-label">Analyse</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">Impact</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">🏦</div>
+                <div class="project-title">Fusion Bancaire SG-CDN</div>
+                <div class="project-desc">Plan d'intégration stratégique en 6 phases pour la fusion de deux géants bancaires français</div>
+                <div class="project-links">
+                    <a href="#" class="project-link" onclick="openModal('fusion'); return false;">Voir le détail</a>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric">
+                        <div class="metric-value">6</div>
+                        <div class="metric-label">Phases</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">4</div>
+                        <div class="metric-label">Piliers</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">2</div>
+                        <div class="metric-label">Entités</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">💰</div>
+                <div class="project-title">Diagnostic Financier</div>
+                <div class="project-desc">Analyse comparative de 3 typologies d'entreprises : liquidation, start-up et innovation biomédicale</div>
+                <div class="project-links">
+                    <a href="#" class="project-link" onclick="openModal('pip'); return false;">PIP</a>
+                    <a href="#" class="project-link" onclick="openModal('blablacar'); return false;">BlaBlaCar</a>
+                    <a href="#" class="project-link" onclick="openModal('carmat'); return false;">Carmat</a>
+                </div>
+                <div class="project-metrics">
+                    <div class="metric">
+                        <div class="metric-value">3</div>
+                        <div class="metric-label">Scénarios</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">BFR</div>
+                        <div class="metric-label">Ratios</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">360°</div>
+                        <div class="metric-label">Vision</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">🛠️ STACK TECHNOLOGIQUE</h2>
+
+        <div class="skills-container">
+            <div class="skill-card">
+                <div class="skill-icon">🛒</div>
+                <div class="skill-name">E-commerce</div>
+                <div class="skill-items">
+                    <span class="skill-item">Shopify</span>
+                    <span class="skill-item">PrestaShop</span>
+                    <span class="skill-item">WordPress</span>
+                    <span class="skill-item">SEO</span>
+                    <span class="skill-item">SEA</span>
+                    <span class="skill-item">SMA</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">📊</div>
+                <div class="skill-name">Data Analytics</div>
+                <div class="skill-items">
+                    <span class="skill-item">Power BI</span>
+                    <span class="skill-item">MySQL</span>
+                    <span class="skill-item">Excel</span>
+                    <span class="skill-item">Statistics</span>
+                    <span class="skill-item">Dashboard</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🎯</div>
+                <div class="skill-name">Marketing Digital</div>
+                <div class="skill-items">
+                    <span class="skill-item">Google Analytics</span>
+                    <span class="skill-item">Search Console</span>
+                    <span class="skill-item">Semrush</span>
+                    <span class="skill-item">Social Media</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">💼</div>
+                <div class="skill-name">Business Tools</div>
+                <div class="skill-items">
+                    <span class="skill-item">HubSpot</span>
+                    <span class="skill-item">Salesforce</span>
+                    <span class="skill-item">Zendesk</span>
+                    <span class="skill-item">Trello</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🎓</div>
+                <div class="skill-name">Formation</div>
+                <div class="skill-items">
+                    <span class="skill-item">MBA Innovation</span>
+                    <span class="skill-item">Master Stats</span>
+                    <span class="skill-item">IAE Besançon</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🤖</div>
+                <div class="skill-name">Innovation</div>
+                <div class="skill-items">
+                    <span class="skill-item">IA</span>
+                    <span class="skill-item">Automation</span>
+                    <span class="skill-item">Research</span>
+                    <span class="skill-item">Tech Watch</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2 class="section-title">PRÊT À COLLABORER ?</h2>
+            <a href="mailto:Ibrahima.diallo11@outlook.fr" class="cta-button">Contactez-moi</a>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-meca" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('meca')">&times;</span>
+            <h2 class="modal-title">🏭 MECA - PME Mécanique</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-value">-42%</div>
+                    <div class="info-label">Chute CA 2009</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">3%</div>
+                    <div class="info-label">Autonomie financière</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">250K€</div>
+                    <div class="info-label">Investissement nécessaire</div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>📊 Contexte</h3>
+                <p>PME sous-traitante de rang 2 à 4 dans l'industrie mécanique, fortement impactée par la crise de 2009. Le dirigeant approche de la retraite sans repreneur identifié.</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>💪 Forces</h3>
+                <ul>
+                    <li>Parc machine complet et personnel polyvalent</li>
+                    <li>Diversité de clientèles démontrant une capacité de rebond</li>
+                    <li>Flexibilité opérationnelle (sous-traitance/intérim)</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>⚠️ Faiblesses</h3>
+                <ul>
+                    <li>Parc vieillissant et sous-capitalisation chronique (autonomie 3%)</li>
+                    <li>Dépendance forte à l'automobile (>40% CA)</li>
+                    <li>Absence de fonction commerciale et méconnaissance des coûts</li>
+                    <li>BFR élevé avec trésorerie nette négative</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>🎯 Recommandations Stratégiques</h3>
+                <ul>
+                    <li><strong>Recapitalisation prioritaire :</strong> Renforcer les capitaux propres et associer le futur repreneur</li>
+                    <li><strong>Structuration commerciale :</strong> Recruter un commercial pour diversifier le portefeuille clients</li>
+                    <li><strong>Renouvellement progressif :</strong> Investir 250K€ dans le parc machine pour adresser les segments à forte valeur</li>
+                    <li><strong>Optimisation de gestion :</strong> Comptabilité analytique, certification qualité, amélioration BFR</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-juratri" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('juratri')">&times;</span>
+            <h2 class="modal-title">♻️ JURATRI - Économie Circulaire</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-value">47%</div>
+                    <div class="info-label">Valeur Ajoutée/CA</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">33%</div>
+                    <div class="info-label">Autonomie financière</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">1,6M€</div>
+                    <div class="info-label">Réserves SCOP</div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>📊 Contexte</h3>
+                <p>SCOP née en 1993 d'une mission sociale, active sur le marché des déchets. Concilie performance économique et projet social d'insertion dans un marché réglementé et concurrentiel.</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>💪 Forces</h3>
+                <ul>
+                    <li>Agilité, réactivité et gouvernance participative</li>
+                    <li>Structure financière solide (autonomie 33%, trésorerie 1,3M€)</li>
+                    <li>VA/CA supérieure au secteur (47% vs 42%) grâce au tri manuel qualitatif</li>
+                    <li>Statut coopératif favorisant l'autofinancement (45% bénéfices en réserves)</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>⚠️ Défis</h3>
+                <ul>
+                    <li>Surcoût exploitation lié à l'insertion (charges personnel 42% vs 25% secteur)</li>
+                    <li>Rentabilité inférieure aux normes (EBE/CA 5-9% vs 12-13%)</li>
+                    <li>Dépendance SYDOM/Suez et périmètre géographique limité</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>🎯 Stratégie de Développement</h3>
+                <ul>
+                    <li><strong>Préserver le modèle social :</strong> Maintenir l'emploi d'insertion comme différenciateur</li>
+                    <li><strong>Diversification maîtrisée :</strong> Saisir opportunités sur segments porteurs (D3E, métaux nobles)</li>
+                    <li><strong>Innovation process :</strong> Investissements pour maintenir compétitivité</li>
+                    <li><strong>Ancrage territorial :</strong> Renforcer partenariats locaux, explorer éco-rénovation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-cellectis" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('cellectis')">&times;</span>
+            <h2 class="modal-title">🧬 CELLECTIS - Biotech Innovation</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-value">278</div>
+                    <div class="info-label">Brevets</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">66%</div>
+                    <div class="info-label">Autonomie financière</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">4 Mds$</div>
+                    <div class="info-label">Milestones potentiels</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">241M$</div>
+                    <div class="info-label">Trésorerie 2020</div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>📊 Contexte</h3>
+                <p>Biotech doublement cotée (Euronext/Nasdaq), pionnier des CAR-T allogéniques pour l'oncologie. Course à l'innovation intense face à des concurrents avancés (Novartis, Celyad).</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>💪 Forces</h3>
+                <ul>
+                    <li>Avance technologique CAR-T allogéniques (seule à publier données cliniques)</li>
+                    <li>Portefeuille 278 brevets et plateforme TALEN propriétaire</li>
+                    <li>Pipeline diversifié (32 thérapies) et 120+ patients traités</li>
+                    <li>Partenariats stratégiques (Servier, Pfizer/Allogene, 4 Mds$ milestones)</li>
+                    <li>Structure financière solide (autonomie 66%, trésorerie 241 M$)</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>⚠️ Défis</h3>
+                <ul>
+                    <li>Programmes encore en phase I (retard vs autologues)</li>
+                    <li>Pertes cumulées 472 M$ sur 5 ans</li>
+                    <li>CA fluctuant basé sur milestones, capitalisation volatile</li>
+                    <li>Suspensions temporaires essais (FDA 2017, 2020)</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>🎯 Recommandations Stratégiques</h3>
+                <ul>
+                    <li><strong>Intensifier R&D :</strong> Accélérer développements pour franchir milestones</li>
+                    <li><strong>Élargir Pipeline :</strong> Diversifier produits pour répartir risques</li>
+                    <li><strong>Renforcer Partenariats :</strong> Stabiliser actionnariat industriel</li>
+                    <li><strong>Validation approche :</strong> Transformer milestones potentiels en revenus réels</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-fusion" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('fusion')">&times;</span>
+            <h2 class="modal-title">🏦 FUSION SG - CRÉDIT DU NORD</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-value">6</div>
+                    <div class="info-label">Phases</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">4</div>
+                    <div class="info-label">Piliers intégration</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">2</div>
+                    <div class="info-label">Entités</div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>📊 Enjeux Stratégiques</h3>
+                <p>Transformation majeure visant à créer une entité bancaire consolidée capable de rivaliser avec BNP Paribas et Crédit Agricole, tout en offrant une expérience client optimisée.</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>🔄 Les 4 Piliers d'Intégration</h3>
+                <ul>
+                    <li><strong>Processus Opérationnels :</strong> Harmonisation complète des procédures bancaires</li>
+                    <li><strong>Canaux de Distribution :</strong> Optimisation du réseau multicanal (agences, GAB, digital, call centers)</li>
+                    <li><strong>Systèmes d'Information :</strong> Migration et consolidation technologique (CRM, comptabilité, sécurité)</li>
+                    <li><strong>Équipes de Travail :</strong> Restructuration organisationnelle et humaine</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>📈 Analyse Comparative Avant Fusion</h3>
+                <ul>
+                    <li><strong>SG :</strong> Dominante particuliers, 1600 clients/portefeuille, 2 conseillers par client pro</li>
+                    <li><strong>CDN :</strong> Forte sur professionnels, 600 clients/portefeuille, 1 conseiller unique</li>
+                    <li><strong>Image :</strong> SG affectée (Kerviel), CDN perçue comme haut de gamme mais coûteuse</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>🎯 Plan de Fusion en 6 Phases</h3>
+                <ul>
+                    <li><strong>Phase 1 :</strong> Préparation stratégique et validation réglementaire</li>
+                    <li><strong>Phase 2 :</strong> Communication & Change Management</li>
+                    <li><strong>Phase 3 :</strong> Migration technologique (conservation CRM SG)</li>
+                    <li><strong>Phase 4 :</strong> Intégration opérationnelle et fusion d'agences</li>
+                    <li><strong>Phase 5 :</strong> Consolidation & optimisation</li>
+                    <li><strong>Phase 6 :</strong> Transformation culturelle et nouvelles offres</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>🚀 Objectifs</h3>
+                <ul>
+                    <li>Gain de parts de marché et leadership bancaire</li>
+                    <li>Réduction des coûts par mutualisation</li>
+                    <li>Reconquête de la confiance clientèle</li>
+                    <li>Relation client unifiée : 1 conseiller pour vie pro et perso</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-pip" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('pip')">&times;</span>
+            <h2 class="modal-title">📉 CAS PIP - Liquidation</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-value">-25%</div>
+                    <div class="info-label">Chute CA</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">-43%</div>
+                    <div class="info-label">Pertes nettes/CA</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">1%</div>
+                    <div class="info-label">Capitaux propres/Passif</div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>📊 Situation</h3>
+                <p>Entreprise en faillite suite à des produits non-conformes ayant entraîné une chute brutale de l'activité et des charges exceptionnelles massives liées aux indemnités.</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>🔍 Indicateurs Clés</h3>
+                <ul>
+                    <li><strong>CA en chute :</strong> Baisse de 25% révélant une perte de confiance clients</li>
+                    <li><strong>Pertes massives :</strong> Résultat net à -43% du CA en 2009</li>
+                    <li><strong>Capitaux propres effondrés :</strong> Seulement 1% du passif</li>
+                    <li><strong>Charges exceptionnelles :</strong> Indemnités et contentieux</li>
+                    <li><strong>Stocks invendables :</strong> Immobilisation de trésorerie</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>⚠️ Signaux d'Alerte</h3>
+                <ul>
+                    <li>Perte totale d'autonomie financière</li>
+                    <li>BFR devenu ingérable</li>
+                    <li>Impossibilité de financer l'exploitation courante</li>
+                    <li>Spirale négative irréversible</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>📚 Enseignements</h3>
+                <p>Ce cas illustre l'importance critique du contrôle qualité et de la solidité financière. Une entreprise sans capitaux propres suffisants ne peut pas absorber un choc majeur et se retrouve rapidement en liquidation.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-blablacar" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('blablacar')">&times;</span>
+            <h2 class="modal-title">🚗 CAS BLABLACAR - Start-up</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-value">×3</div>
+                    <div class="info-label">Croissance CA</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">×5</div>
+                    <div class="info-label">Croissance Charges</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">381M€</div>
+                    <div class="info-label">Levées de fonds</div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>📊 Contexte</h3>
+                <p>Start-up en phase de lancement avec une stratégie de croissance agressive typique de l'économie digitale. Pertes contrôlées et assumées dans le cadre d'un développement rapide.</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>📈 Dynamique de Croissance</h3>
+                <ul>
+                    <li><strong>CA ×3 :</strong> Forte traction du marché et adoption du service</li>
+                    <li><strong>Charges ×5 :</strong> Investissements massifs en marketing, tech, expansion internationale</li>
+                    <li><strong>Pertes normales :</strong> Typiques d'une start-up ambitieuse en phase de scale-up</li>
+                    <li><strong>Financement solide :</strong> Capital et primes d'émission (550K€ initial)</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>💰 Stratégie Financière</h3>
+                <ul>
+                    <li><strong>Levées successives :</strong> 381M€ cumulés démontrant la confiance des investisseurs</li>
+                    <li><strong>Modèle économique :</strong> Priorité à la croissance avant la rentabilité</li>
+                    <li><strong>Runway :</strong> Trésorerie suffisante pour plusieurs années d'opérations</li>
+                    <li><strong>Validation :</strong> Chaque levée valide le modèle et la traction</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>🎯 Indicateurs de Santé</h3>
+                <ul>
+                    <li>Croissance rapide du CA (indicateur de market fit)</li>
+                    <li>Capacité à lever des fonds régulièrement</li>
+                    <li>Investissements stratégiques dans la croissance</li>
+                    <li>Position de leader sur son marché</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>📚 Enseignements</h3>
+                <p>Les pertes d'une start-up ne doivent pas être analysées comme celles d'une entreprise traditionnelle. L'essentiel est la croissance du CA, la capacité à lever des fonds et l'amélioration progressive des marges à mesure que l'échelle augmente.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-carmat" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('carmat')">&times;</span>
+            <h2 class="modal-title">❤️ CAS CARMAT - Innovation Biomédicale</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-value">0€</div>
+                    <div class="info-label">CA pendant R&D</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">255M€</div>
+                    <div class="info-label">Capitalisation 2022</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-value">12+ ans</div>
+                    <div class="info-label">Durée R&D</div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>📊 Contexte</h3>
+                <p>Innovation de rupture dans le cœur artificiel biomédical. Projet à très haut risque mais avec un potentiel révolutionnaire nécessitant des années de R&D avant toute commercialisation.</p>
+            </div>
+
+            <div class="modal-section">
+                <h3>🔬 Spécificités Innovation Biomédicale</h3>
+                <ul>
+                    <li><strong>Pas de CA pendant R&D :</strong> Normal pour une biotech en développement</li>
+                    <li><strong>R&D intensive :</strong> Phase de recherche et essais cliniques longue (12+ ans)</li>
+                    <li><strong>Réglementation stricte :</strong> Processus d'approbation FDA/EMA complexe</li>
+                    <li><strong>Risque technologique :</strong> Innovation de rupture avec incertitudes</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>💰 Financement</h3>
+                <ul>
+                    <li><strong>Capitaux propres :</strong> 255M€ de capitalisation démontrant la confiance</li>
+                    <li><strong>Aides publiques :</strong> Subventions et soutien de l'État (French Health Tech)</li>
+                    <li><strong>Investisseurs patients :</strong> Capital-risque spécialisé biotech</li>
+                    <li><strong>Pertes récurrentes assumées :</strong> Jusqu'à l'obtention des autorisations de mise sur le marché</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>🎯 Facteurs de Succès</h3>
+                <ul>
+                    <li>Innovation technologique protégée par brevets</li>
+                    <li>Marché potentiel énorme (insuffisance cardiaque)</li>
+                    <li>Équipe scientifique de renommée mondiale</li>
+                    <li>Soutien institutionnel et partenariats hospitaliers</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>⚠️ Risques</h3>
+                <ul>
+                    <li>Échec des essais cliniques</li>
+                    <li>Non-obtention des autorisations réglementaires</li>
+                    <li>Dépassement du runway financier avant commercialisation</li>
+                    <li>Concurrence d'autres technologies</li>
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>📚 Enseignements</h3>
+                <p>Les projets d'innovation de rupture, particulièrement en biotech, suivent une logique financière totalement différente. L'absence de CA et les pertes importantes sont normales. L'essentiel est la progression dans les phases cliniques et la capacité à maintenir un financement suffisant jusqu'à l'AMM.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById('modal-' + id).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById('modal-' + id).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
